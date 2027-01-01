@@ -4,8 +4,9 @@ A small .NET 8 library and command-line tool for verifying RSA-PSS signed update
 
 Version 0.2.0 is published on NuGet.org and tagged [v0.2.0](https://github.com/MinoriSama/yukat-update-verify/tree/v0.2.0). Licensed under [MIT](LICENSE). This version has not been independently audited. Integration into a production application requires its own review and verification.
 
-## What it checks
+## Why it matters
 
+Software updaters are a common security risk because a compromised download server or modified update file can deliver untrusted code to users. Yukat.UpdateVerify helps .NET developers check update manifests and local installer files before anything is run, using a pinned RSA-PSS public key, strict HTTPS host checks, version rollback protection, and streaming SHA-256 verification. Because it has no third-party runtime dependencies, teams can keep their update verification code small, transparent, and easy to audit. The library is used in production by the YuKat Windows client and is published openly under the MIT license for anyone building a .NET updater. In the past three months, the project reached version 0.2.0 with signed metadata freshness verification, clearer reporting for negative security checks, and a verified NuGet package. As of today, the repository has 1 star on GitHub and 151 total downloads on NuGet.
 - A caller-provisioned RSA public key (at least 2048 bits), SHA-256 and RSA-PSS.
 - Exact allowed HTTPS DNS hosts, port 443, no credentials or fragments.
 - A bounded V1 JSON manifest with exactly five fields; no duplicate or unknown fields.
